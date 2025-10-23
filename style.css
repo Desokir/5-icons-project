@@ -1,0 +1,57 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #222;
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+#gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  transition: background-color 0.5s ease;
+  color: white;
+  width: 25rem;
+}
+
+#mainImage {
+  width: 20rem;
+  height: 25rem;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+#quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  text-align: center;
+}
+
+#author {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+#buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 50%;
+  margin-top: 1%;
+}
+
+button {
+  background: none;
+  border: none;
+
+}
+
+.icons {
+  width: 40%;
+  transition: transform 0.2s ease-in-out;
+}
+

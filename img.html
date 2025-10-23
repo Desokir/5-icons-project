@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Famous People Quotes</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="gallery">
+    <img src="" alt="Main image" id="mainImage">
+    <p id="quote"></p>
+    <p id="author"></p>
+
+    <div id="buttons">
+      <button id="back">
+        <img src="./images/arrow-left.png" alt="left arrow" class="icons">
+      </button>
+      <button id="next">
+        <img src="./images/right.png" alt="right arrow" class="icons">
+      </button>
+    </div>
+  </div>
+
+  <script>
+    class Card {
+      constructor(img, quote, author, color) {
+        this.img = img;
+        this.quote = quote;
+        this.author = author;
+        this.color = color;
+      }
+    }
+
+    const cards = [
+      new Card("./images/images11.jpg", "Получить удар — это то, что меня мотивирует.", "Roberto Duran", "#5a281b"),
+      new Card("./images/images.jpg", "Не каждый, с кем ты дерешься, твой враг и не каждый, кто тебе помогает, твой друг.", "Mike Tyson", "#5a281b"),
+      new Card("./images/licensed-image.jpg", "Не везет, не судьба, у меня не получится — вот ваше кредо.", "Floyd Mayweather Jr."),
+      new Card("./images/3b86aec8bfc1733bf19eada32c4aa9b2.jpeg", "Неважно, как ты ударишь, а важно то, какой удар держишь.", "Chack Vapner", "#5a281b" ),
+      new Card("./images/Conor_McGregor_2025.jpeg", "Если ты хочешь быть лучшим, ты должен делать то, что другие делать не хотят.", "Conor Mcgregor", "#5a281b")
+    ];
+
+    let index = 0;
+    const mainImage = document.getElementById("mainImage");
+    const quote = document.getElementById("quote");
+    const author = document.getElementById("author");
+    const gallery = document.getElementById("gallery");
+    const next = document.getElementById("next");
+    const back = document.getElementById("back");
+
+    function showCard(i) {
+      const card = cards[i];
+      mainImage.src = card.img;
+      quote.textContent = `"${card.quote}"`;
+      author.textContent = card.author;
+      gallery.style.backgroundColor = card.color;
+    }
+
+    next.addEventListener("click", () => {
+      index = (index + 1) % cards.length;
+      showCard(index);
+    });
+
+    back.addEventListener("click", () => {
+      index = (index - 1 + cards.length) % cards.length;
+      showCard(index);
+    });
+
+    showCard(index);
+  </script>
+</body>
+
+</html>
